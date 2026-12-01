@@ -28,4 +28,11 @@ export const songs: Song[] = [
     url: "https://open.spotify.com/intl-es/track/30ZakrQPwfjyrkiJfxGey9?si=9bc77eac104643a7",
     emoji: "💖",
   },
+  {
+    title: "Mi vida entera",
+    artist: "Morat",
+    dedication: "Porque cada momento contigo es un capítulo de nuestra historia que quiero atesorar para siempre.",
+    url: "https://open.spotify.com/intl-es/track/08K2f894fe9zB5Ohd6H1C6?si=2188849146e744ae",
+    emoji: "📖",
+  }
 ];

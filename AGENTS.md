@@ -1,13 +1,13 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance when working with code in this repository.
 
 ## Development
 
 Start the dev server:
 
 ```
-npx astro dev --port 4321
+pnpm exec astro dev --port 4321
 ```
 
 Because `base: 'our-story'` is set in `astro.config.mjs`, the local dev server serves at `http://localhost:4321/our-story/`.
@@ -15,7 +15,8 @@ Because `base: 'our-story'` is set in `astro.config.mjs`, the local dev server s
 Build for production:
 
 ```
-npm run build
+pnpm test
+pnpm build
 ```
 
 The site deploys to GitHub Pages via `.github/workflows/deploy.yml` on every push to `main`.
@@ -27,14 +28,18 @@ Single-page Astro site. `src/pages/index.astro` is the sole page — it imports 
 **Content lives in `src/content/`** — edit these files to add/update data without touching components:
 - `photos.ts` — photo carousel entries (src paths relative to `public/`)
 - `letters.ts` — mini letter cards
-- `timeline.ts` — timeline events (Timeline is currently disabled in `index.astro`)
+- `timeline.ts` — timeline events
+- `songs.ts` — song cards and links
+- `advent.ts` — 24 December surprises
 
 **Components are organized by section** under `src/components/`:
 - `hero/` — full-viewport Rapunzel-inspired animated background (stars, lanterns, fireflies, tower, forest — all generated via inline `<script>`)
 - `counter/` — relationship counter from May 6 2026; `Counter.tsx` is React (`client:load`) for live updates. Years/months/days use UTC date-only comparison so the anniversary day shows the correct value all day.
 - `gallery/` — `Gallery.astro` wraps `Slider.tsx` (React, `client:load`). A single photo hides arrows/dots and shows 3 "Próximamente" placeholder slots instead. Images must be prefixed with `import.meta.env.BASE_URL` (passed as `base` prop) for GitHub Pages path compatibility.
-- `timeline/` — built but disabled; import and `<Timeline />` are commented out in `index.astro`.
+- `timeline/` — static timeline cards.
 - `letters/` — static grid of `LetterCard.astro` with wax-seal styling.
+- `songs/` — static song cards.
+- `advent/` — React calendar with date access based on `America/Guatemala`; past days remain available, and opened days are saved in local storage.
 
 **Styling** — no CSS framework. Scoped `<style>` blocks per component. Global fonts (Cinzel Decorative, Lora) via Google Fonts in `Layout.astro`. Color palette: deep purple backgrounds (`#060210`, `#0a0414`), gold accents (`#fde68a`, `#f5c842`, `#c9a84c`), cream text (`#f5e6c8`).
 

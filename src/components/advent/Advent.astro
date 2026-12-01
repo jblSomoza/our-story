@@ -1,0 +1,63 @@
+---
+import AdventCalendar from './AdventCalendar.tsx';
+import { adventSurprises } from '../../content/advent';
+---
+
+<section class="advent-section" id="adviento" aria-labelledby="advent-title">
+  <div class="advent-heading">
+    <span class="advent-eyebrow">✦ Una luz cada día ✦</span>
+    <h2 id="advent-title">Nuestro Adviento</h2>
+    <p>Veinticuatro pequeñas sorpresas para iluminar juntos la espera de Navidad.</p>
+  </div>
+  <AdventCalendar surprises={adventSurprises} base={import.meta.env.BASE_URL} client:load />
+</section>
+
+<style>
+  .advent-section {
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 1.25rem 8rem;
+    background:
+      radial-gradient(ellipse at 50% 5%, rgba(92, 44, 120, 0.28), transparent 50%),
+      linear-gradient(180deg, #060210, #110723 52%, #060210);
+  }
+
+  .advent-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(245, 200, 66, 0.4), transparent);
+  }
+
+  .advent-heading {
+    max-width: 680px;
+    margin: 0 auto 2.8rem;
+    text-align: center;
+  }
+
+  .advent-eyebrow {
+    display: block;
+    margin-bottom: 0.8rem;
+    color: #c9a84c;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin-bottom: 0.8rem;
+    color: #fde68a;
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    text-shadow: 0 0 30px rgba(253, 230, 138, 0.3);
+  }
+
+  p {
+    color: #c8b08a;
+    font-style: italic;
+    line-height: 1.7;
+  }
+</style>

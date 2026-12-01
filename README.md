@@ -1,46 +1,31 @@
-# Astro Starter Kit: Basics
+# Our Story
+
+Sitio personal de una sola página, creado con Astro y componentes React para el contador, la galería y el calendario de Adviento.
+
+## Desarrollo
+
+Requiere Node.js 22 y pnpm 12.
 
 ```sh
-npm create astro@latest -- --template basics
+pnpm install
+pnpm exec astro dev --port 4321
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Abrir `http://localhost:4321/our-story/`.
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```sh
+pnpm test
+pnpm build
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+El despliegue a GitHub Pages se ejecuta al enviar cambios a `main`.
 
-## 🧞 Commands
+## Contenido
 
-All commands are run from the root of the project, from a terminal:
+- `src/content/photos.ts`: fotos de la galería.
+- `src/content/letters.ts`: mini cartas.
+- `src/content/timeline.ts`: recuerdos de la cronología.
+- `src/content/songs.ts`: canciones y enlaces.
+- `src/content/advent.ts`: 24 sorpresas del calendario de Adviento.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+El calendario abre los días del 1 al 24 de diciembre de 2026 según la fecha de `America/Guatemala`. Los días anteriores siguen disponibles y las cartas abiertas se recuerdan en el almacenamiento local del navegador. Las fotos del calendario usan rutas relativas a `public/`.
