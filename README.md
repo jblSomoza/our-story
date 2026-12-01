@@ -27,8 +27,11 @@ El despliegue a GitHub Pages se ejecuta al enviar cambios a `main`.
 - `src/content/timeline.ts`: recuerdos de la cronología.
 - `src/content/songs.ts`: canciones y enlaces.
 - `src/content/advent.ts`: 24 sorpresas del calendario de Adviento.
+- `src/content/lantern.ts`: frases, fotos y recuerdos del farolillo interactivo.
 
 El calendario abre los días del 1 al 24 de diciembre de 2026 según la fecha de `America/Guatemala`. Los días anteriores siguen disponibles y las cartas abiertas se recuerdan en el almacenamiento local del navegador. La galería y el Adviento comparten las URL de Cloudinary definidas en `src/content/cloudinary-images.json`.
+
+El farolillo muestra una sorpresa aleatoria de `src/content/lantern.ts` y evita repetir la anterior. Permite dos revelaciones por día según la fecha de `America/Guatemala`; guarda el uso y el último recuerdo en el navegador. Usa recuerdos ya publicados y no incluye cartas futuras del Adviento.
 
 ## Migración de fotos a Cloudinary
 

@@ -31,6 +31,7 @@ Single-page Astro site. `src/pages/index.astro` is the sole page — it imports 
 - `timeline.ts` — timeline events
 - `songs.ts` — song cards and links
 - `advent.ts` — 24 December surprises
+- `lantern.ts` — phrases, gallery photos, and existing timeline moments for the random lantern
 
 **Components are organized by section** under `src/components/`:
 - `hero/` — full-viewport Rapunzel-inspired animated background (stars, lanterns, fireflies, tower, forest — all generated via inline `<script>`)
@@ -40,6 +41,7 @@ Single-page Astro site. `src/pages/index.astro` is the sole page — it imports 
 - `letters/` — static grid of `LetterCard.astro` with wax-seal styling.
 - `songs/` — static song cards.
 - `advent/` — React calendar with date access based on `America/Guatemala`; past days remain available, and opened days are saved in local storage.
+- `lantern/` — interactive React lantern that reveals up to two random existing memories per Guatemala calendar day; usage and the last memory are saved in local storage.
 
 **Styling** — no CSS framework. Scoped `<style>` blocks per component. Global fonts (Cinzel Decorative, Lora) via Google Fonts in `Layout.astro`. Color palette: deep purple backgrounds (`#060210`, `#0a0414`), gold accents (`#fde68a`, `#f5c842`, `#c9a84c`), cream text (`#f5e6c8`).
 

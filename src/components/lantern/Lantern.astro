@@ -1,0 +1,61 @@
+---
+import LanternReveal from './LanternReveal.tsx';
+import { lanternSurprises } from '../../content/lantern';
+---
+
+<section class="lantern-section" id="farolillo" aria-labelledby="lantern-title">
+  <div class="lantern-heading">
+    <span class="lantern-eyebrow">✦ Siempre hay una luz ✦</span>
+    <h2 id="lantern-title">Un Farolillo para Nosotros</h2>
+    <p>Enciéndelo cuando quieras volver a un momento bonito de nuestra historia.</p>
+  </div>
+  <LanternReveal surprises={lanternSurprises} client:load />
+</section>
+
+<style>
+  .lantern-section {
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 1.25rem 7rem;
+    background:
+      radial-gradient(ellipse at 50% 48%, rgba(245, 200, 66, 0.09), transparent 52%),
+      linear-gradient(180deg, #060210, #110722 50%, #060210);
+  }
+
+  .lantern-section::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(245, 200, 66, 0.3), transparent);
+  }
+
+  .lantern-heading {
+    max-width: 650px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+  }
+
+  .lantern-eyebrow {
+    display: block;
+    margin-bottom: 0.8rem;
+    color: #c9a84c;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin-bottom: 0.8rem;
+    color: #fde68a;
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(1.7rem, 4vw, 2.8rem);
+    text-shadow: 0 0 30px rgba(253, 230, 138, 0.3);
+  }
+
+  p {
+    color: #c8b08a;
+    font-style: italic;
+    line-height: 1.7;
+  }
+</style>
