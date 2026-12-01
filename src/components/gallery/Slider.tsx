@@ -1,5 +1,7 @@
 import { useState } from "react";
+import type { KeyboardEvent } from "react";
 import type { Photo } from "../../content/photos";
+import { imageSrcSet } from "../../content/cloudinary";
 
 interface Props {
   photos: Photo[];
@@ -13,36 +15,50 @@ export default function Slider({ photos }: Props) {
 
   const prev = () => setCurrent((c) => (c === 0 ? photos.length - 1 : c - 1));
   const next = () => setCurrent((c) => (c === photos.length - 1 ? 0 : c + 1));
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (photos.length < 2) return;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      prev();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      next();
+    }
+  };
 
   return (
     <div className="slider-wrap">
       {/* ── Carousel ── */}
-      <div className="slider">
+      <div className="slider" role="region" aria-roledescription="carrusel" aria-label="Nuestros recuerdos" onKeyDown={onKeyDown}>
+        {photos[current] && <p className="sr-only" aria-live="polite">Foto {current + 1} de {photos.length}: {photos[current].caption}</p>}
         <div className="slider-track">
-          {photos.map((photo, i) => (
-            <div key={i} className={`slide ${i === current ? "active" : i === (current - 1 + photos.length) % photos.length ? "prev" : i === (current + 1) % photos.length ? "next" : ""}`}>
+          {photos.map((photo, i) => {
+            const active = i === current;
+            const previous = i === (current - 1 + photos.length) % photos.length;
+            const following = i === (current + 1) % photos.length;
+            return <div key={photo.src} className={`slide ${active ? "active" : previous ? "prev" : following ? "next" : ""}`} aria-hidden={!active}>
               <div className="photo-frame">
-                <img src={photo.src} alt={photo.caption} loading="lazy" />
+                {(active || previous || following) && <img src={photo.src} srcSet={imageSrcSet(photo.src)} sizes="(max-width: 520px) calc(100vw - 4rem), 320px" alt={photo.caption} loading="lazy" />}
                 <div className="photo-overlay">
                   <p className="photo-caption">{photo.caption}</p>
                   <span className="photo-date">{photo.date}</span>
                 </div>
               </div>
-            </div>
-          ))}
+            </div>;
+          })}
         </div>
 
         {!single && (
           <>
-            <button className="arrow arrow-left" onClick={prev} aria-label="Anterior">‹</button>
-            <button className="arrow arrow-right" onClick={next} aria-label="Siguiente">›</button>
+            <button type="button" className="arrow arrow-left" onClick={prev} aria-label="Foto anterior">‹</button>
+            <button type="button" className="arrow arrow-right" onClick={next} aria-label="Foto siguiente">›</button>
           </>
         )}
 
         {!single && (
           <div className="dots">
             {photos.map((_, i) => (
-              <button key={i} className={`dot ${i === current ? "active" : ""}`} onClick={() => setCurrent(i)} aria-label={`Foto ${i + 1}`} />
+              <button key={i} type="button" className={`dot ${i === current ? "active" : ""}`} onClick={() => setCurrent(i)} aria-label={`Mostrar foto ${i + 1}`} aria-current={i === current ? "true" : undefined} />
             ))}
           </div>
         )}
@@ -81,6 +97,15 @@ export default function Slider({ photos }: Props) {
           max-width: 680px;
         }
 
+        .sr-only {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
+
         .slider-track {
           position: relative;
           height: 420px;
@@ -117,7 +142,7 @@ export default function Slider({ photos }: Props) {
 
         .photo-frame {
           position: relative;
-          width: 320px;
+          width: min(320px, calc(100vw - 4rem));
           height: 380px;
           border-radius: 12px;
           overflow: hidden;
@@ -202,6 +227,10 @@ export default function Slider({ photos }: Props) {
         .dot.active {
           background: #f5c842;
           transform: scale(1.3);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .slide, .arrow, .dot { transition: none; }
         }
 
         /* ── Incoming ── */

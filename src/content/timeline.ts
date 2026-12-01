@@ -7,7 +7,7 @@ export interface TimelineEvent {
 
 export const events: TimelineEvent[] = [
   {
-    date: "Diciembre 2026",
+    date: "Diciembre 2025",
     title: "Nuestro primer hola",
     description: "Un reencuentro inesperado que iluminó el camino. Desde ese instante, supe que algo mágico estaba comenzando.",
     emoji: "✨",

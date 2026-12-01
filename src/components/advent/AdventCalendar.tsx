@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { AdventSurprise } from '../../content/advent';
+import { imageAtWidth, imageSrcSet } from '../../content/cloudinary';
 import { unlockedDay } from './adventDate';
 import './AdventCalendar.css';
 
@@ -14,6 +16,7 @@ export default function AdventCalendar({ surprises }: Props) {
   const [opened, setOpened] = useState<number[]>([]);
   const [selected, setSelected] = useState<AdventSurprise | null>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -35,19 +38,40 @@ export default function AdventCalendar({ surprises }: Props) {
 
   useEffect(() => {
     if (!selected) return;
+    const page = document.querySelector('main');
+    const wasInert = page?.inert ?? false;
+    const previousOverflow = document.body.style.overflow;
+    if (page) page.inert = true;
+    document.body.style.overflow = 'hidden';
     closeButton.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelected(null);
+      if (event.key === 'Escape') {
+        setSelected(null);
+      } else if (event.key === 'Tab') {
+        const controls = dialog.current?.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]');
+        if (!controls?.length) return;
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !dialog.current?.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !dialog.current?.contains(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
+      if (page) page.inert = wasInert;
+      document.body.style.overflow = previousOverflow;
       previousFocus.current?.focus();
     };
   }, [selected]);
 
   const open = (surprise: AdventSurprise) => {
-    //if (surprise.day > unlockedDay(new Date())) return;
+    if (surprise.day > unlockedDay(new Date())) return;
     previousFocus.current = document.activeElement as HTMLElement | null;
     setSelected(surprise);
     if (!opened.includes(surprise.day)) {
@@ -94,21 +118,22 @@ export default function AdventCalendar({ surprises }: Props) {
         })}
       </div>
 
-      {selected && (
+      {selected && createPortal(
         <div className="advent-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
-          <div className="advent-modal" role="dialog" aria-modal="true" aria-labelledby="advent-modal-title" aria-describedby="advent-modal-message">
+          <div ref={dialog} className="advent-modal" role="dialog" aria-modal="true" aria-labelledby="advent-modal-title" aria-describedby="advent-modal-message">
             <button ref={closeButton} type="button" className="advent-close" onClick={() => setSelected(null)} aria-label="Cerrar carta">×</button>
             <div className="advent-modal-lantern" aria-hidden="true">🏮</div>
             <p className="advent-modal-day">✦ Día {selected.day} de diciembre ✦</p>
             <h3 id="advent-modal-title">{selected.title}</h3>
-            {selected.image && <img className="advent-modal-image" src={selected.image} alt={selected.imageAlt ?? selected.title} loading="lazy" />}
-            {selected.images && <div className="advent-collage">{selected.images.map((photo) => <img key={photo.src} src={photo.src} alt={photo.alt} loading="lazy" />)}</div>}
+            {selected.image && <img className="advent-modal-image" src={selected.image} srcSet={imageSrcSet(selected.image)} sizes="(max-width: 540px) calc(100vw - 5rem), 340px" alt={selected.imageAlt ?? selected.title} loading="lazy" />}
+            {selected.images && <div className="advent-collage">{selected.images.map((photo) => <img key={photo.src} src={imageAtWidth(photo.src, 320)} srcSet={imageSrcSet(photo.src)} sizes="(max-width: 540px) calc((100vw - 6rem) / 3), 145px" alt={photo.alt} loading="lazy" />)}</div>}
             <p id="advent-modal-message" className="advent-modal-message">{selected.message}</p>
             {selected.voucher && <div className="advent-voucher"><span>Un regalo para compartir</span><strong>{selected.voucher}</strong><small>Guarda esta carta para canjearla juntos ♡</small></div>}
             {selected.songUrl && <a className="advent-song-link" href={selected.songUrl} target="_blank" rel="noopener noreferrer">♫ Escuchar {selected.songTitle}</a>}
             <span className="advent-modal-footer" aria-hidden="true">☀ ✦ ☀</span>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

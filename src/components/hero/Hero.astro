@@ -282,7 +282,19 @@
   }
 </style>
 
+<style is:global>
+  @media (prefers-reduced-motion: reduce) {
+    .hero .scroll-hint,
+    .hero .stars > *,
+    .hero .lanterns > *,
+    .hero .fireflies > * {
+      animation: none !important;
+    }
+  }
+</style>
+
 <script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const starsEl = document.getElementById('stars')!;
   for (let i = 0; i < 200; i++) {
     const s = document.createElement('div');
@@ -297,6 +309,7 @@
 
   const lanternsEl = document.getElementById('lanterns')!;
   function spawnLantern() {
+    if (reducedMotion.matches) return;
     const l = document.createElement('div');
     const size = 18 + Math.random() * 22;
     const left = 15 + Math.random() * 70;
@@ -321,6 +334,9 @@
   }
   for (let i = 0; i < 18; i++) setTimeout(spawnLantern, i * 400);
   setInterval(spawnLantern, 1800);
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) lanternsEl.replaceChildren();
+  });
 
   const firefliesEl = document.getElementById('fireflies')!;
   for (let i = 0; i < 30; i++) {
