@@ -26,7 +26,7 @@ The site deploys to GitHub Pages via `.github/workflows/deploy.yml` on every pus
 Single-page Astro site. `src/pages/index.astro` is the sole page — it imports and stacks sections in order with no logic of its own.
 
 **Content lives in `src/content/`** — edit these files to add/update data without touching components:
-- `photos.ts` — photo carousel entries (src paths relative to `public/`)
+- `photos.ts` — photo carousel entries using Cloudinary URLs from `cloudinary-images.json`
 - `letters.ts` — mini letter cards
 - `timeline.ts` — timeline events
 - `songs.ts` — song cards and links
@@ -35,7 +35,7 @@ Single-page Astro site. `src/pages/index.astro` is the sole page — it imports 
 **Components are organized by section** under `src/components/`:
 - `hero/` — full-viewport Rapunzel-inspired animated background (stars, lanterns, fireflies, tower, forest — all generated via inline `<script>`)
 - `counter/` — relationship counter from May 6 2026; `Counter.tsx` is React (`client:load`) for live updates. Years/months/days use UTC date-only comparison so the anniversary day shows the correct value all day.
-- `gallery/` — `Gallery.astro` wraps `Slider.tsx` (React, `client:load`). A single photo hides arrows/dots and shows 3 "Próximamente" placeholder slots instead. Images must be prefixed with `import.meta.env.BASE_URL` (passed as `base` prop) for GitHub Pages path compatibility.
+- `gallery/` — `Gallery.astro` wraps `Slider.tsx` (React, `client:load`). A single photo hides arrows/dots and shows 3 "Próximamente" placeholder slots instead. Photo URLs come from Cloudinary.
 - `timeline/` — static timeline cards.
 - `letters/` — static grid of `LetterCard.astro` with wax-seal styling.
 - `songs/` — static song cards.

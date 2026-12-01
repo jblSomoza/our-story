@@ -5,16 +5,11 @@ import './AdventCalendar.css';
 
 interface Props {
   surprises: AdventSurprise[];
-  base: string;
 }
 
 const STORAGE_KEY = 'our-story-advent-2026';
 
-function imagePath(base: string, src: string): string {
-  return `${base.replace(/\/?$/, '/')}${src.replace(/^\/+/, '')}`;
-}
-
-export default function AdventCalendar({ surprises, base }: Props) {
+export default function AdventCalendar({ surprises }: Props) {
   const [availableDay, setAvailableDay] = useState(0);
   const [opened, setOpened] = useState<number[]>([]);
   const [selected, setSelected] = useState<AdventSurprise | null>(null);
@@ -106,8 +101,8 @@ export default function AdventCalendar({ surprises, base }: Props) {
             <div className="advent-modal-lantern" aria-hidden="true">🏮</div>
             <p className="advent-modal-day">✦ Día {selected.day} de diciembre ✦</p>
             <h3 id="advent-modal-title">{selected.title}</h3>
-            {selected.image && <img className="advent-modal-image" src={imagePath(base, selected.image)} alt={selected.imageAlt ?? selected.title} loading="lazy" />}
-            {selected.images && <div className="advent-collage">{selected.images.map((photo) => <img key={photo.src} src={imagePath(base, photo.src)} alt={photo.alt} loading="lazy" />)}</div>}
+            {selected.image && <img className="advent-modal-image" src={selected.image} alt={selected.imageAlt ?? selected.title} loading="lazy" />}
+            {selected.images && <div className="advent-collage">{selected.images.map((photo) => <img key={photo.src} src={photo.src} alt={photo.alt} loading="lazy" />)}</div>}
             <p id="advent-modal-message" className="advent-modal-message">{selected.message}</p>
             {selected.voucher && <div className="advent-voucher"><span>Un regalo para compartir</span><strong>{selected.voucher}</strong><small>Guarda esta carta para canjearla juntos ♡</small></div>}
             {selected.songUrl && <a className="advent-song-link" href={selected.songUrl} target="_blank" rel="noopener noreferrer">♫ Escuchar {selected.songTitle}</a>}

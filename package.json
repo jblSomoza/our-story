@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "media:upload": "node --env-file=.env.local scripts/upload-cloudinary.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
